@@ -25,11 +25,11 @@ function dfile --description "https://dfile.app"
         # echo (dirname $file)
         #cd (dirname $file) and echo (pwd)
         zip -r -q - $file >> $zipfile
-        curl --progress-bar  -F file=@"$zipfile" "http://localhost:5000" >> $tmpfile
+        curl --progress-bar  -F file=@"$zipfile" "https://dfile.app" >> $tmpfile
         rm -f $zipfile
     else
         # transfer file
-        curl --progress-bar -F file=@$file "http://localhost:5000" >> $tmpfile
+        curl --progress-bar -F file=@$file "https://dfile.app" >> $tmpfile
     end
 
     ## cat output link
